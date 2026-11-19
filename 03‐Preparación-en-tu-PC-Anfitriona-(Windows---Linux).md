@@ -1,4 +1,9 @@
 ### PÁGINA 3: `01-Identificacion-y-Conectividad`
+
+*Ten instalado FileZilla Client listo para abrir.*
+
+*Si tu anfitrión es Windows, verifica en Configuración > Red e Internet que tu red actual esté marcada como Perfil Privado para evitar que el Firewall de Windows bloquee tus conexiones salientes hacia Ubuntu.*
+
 *(Crea una nueva página llamada `01-Identificacion-y-Conectividad` y pega todo este bloque)*
 
 ```markdown
