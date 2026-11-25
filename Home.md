@@ -17,7 +17,7 @@
 | **Entorno Base** | CentOS Stream 10 | Hostname: `srv-gualan-duchi` / Red: Modo Puente |  Verificado |
 | **Respaldos** | Directorio seguro en `root` | `/root/backups_interciclo/` (con marca de tiempo) |  Verificado |
 | **Servicio 01 (DNS)** | BIND (`named`) | Zona directa: `gualan-duchi.lab` / Puerto `53` |  Verificado |
-| **Servicio 02 (Web)** | Apache (`httpd`) | `[http://web.gualan-duchi.lab](http://web.gualan-duchi.lab)` (Portada + Clon Login Netflix) | ✅ Verificado |
+| **Servicio 02 (Web)** | Apache (`httpd`) | `[http://web.gualan-duchi.lab](http://web.gualan-duchi.lab)` (Portada + Clon Login Netflix) |  Verificado |
 | **Servicio 03 (SSH/SCP)** | OpenSSH (`sshd`) | Puerto personalizado `2222` / Transferencia SCP |  Verificado |
 
 ---
