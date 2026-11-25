@@ -15,8 +15,9 @@ exec bash
 hostnamectl
 ```
 
-> **[AQUÍ VA LA IMAGEN 1: Captura de `sudo hostnamectl set-hostname srv-gualan-duchi`]**
-> **[AQUÍ VA LA IMAGEN 2: Captura de la salida completa de `hostnamectl`]**
+<img width="865" height="68" alt="image" src="https://github.com/user-attachments/assets/33722d99-c98a-4619-b7e6-555e41493811" />> 
+
+<img width="594" height="393" alt="image" src="https://github.com/user-attachments/assets/a9df39f5-9c56-43ae-adb4-f9fb721d22ce" />> 
 
 ### Verificación de Red y Salida a Internet
 ```bash
@@ -25,8 +26,9 @@ ip route
 ping -c 10 8.8.8.8
 ```
 
-> **[AQUÍ VA LA IMAGEN 3: Captura de `ip -4 -br addr show` y `ip route`]**
-> **[AQUÍ VA LA IMAGEN 4: Captura del `ping -c 10 8.8.8.8` con 0% packet loss]**
+<img width="757" height="212" alt="image" src="https://github.com/user-attachments/assets/9cec4598-fb38-424f-8300-eeb071cedef2" />
+
+<img width="975" height="513" alt="image" src="https://github.com/user-attachments/assets/36a9e0f5-98ec-4e94-9e0e-995150543318" />
 
 ### Gestión de Respaldos Previos
 ```bash
@@ -35,7 +37,7 @@ sudo cp -p /etc/hosts /root/backups_interciclo/hosts_$(date +%d%m%Y_%H%M%S).bak
 sudo ls -lh /root/backups_interciclo/
 ```
 
-> **[AQUÍ VA LA IMAGEN 5: Captura de la creación de `/root/backups_interciclo` y el archivo `hosts_...bak`]**
+<img width="975" height="196" alt="image" src="https://github.com/user-attachments/assets/8d94aa42-330d-4d28-9da9-847322a60bb1" />
 
 ## 03. Aseguramiento Seguridad SELinux / Firewall
 * **SELinux:** Mantenido en modo estricto (`Enforcing`) desde el arranque del sistema.
