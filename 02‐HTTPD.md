@@ -54,6 +54,7 @@ systemctl status httpd --no-pager
 
 <img width="975" height="1033" alt="image" src="https://github.com/user-attachments/assets/ceb59bf3-3546-4e17-8b9f-6e8d21c80adb" />
 
-> **[AQUÍ VA LA IMAGEN 13: Captura del navegador mostrando la página clonada estilo Netflix con fines académicos]**
+<img width="1600" height="861" alt="image" src="https://github.com/user-attachments/assets/7815a6db-f081-41b7-8c16-91ac77bf2788" />
+
 
 * **Incidente Resuelto:** Al ejecutar `firewall-cmd --permanent --add-service=http`, el sistema mostró `Warning: ALREADY_ENABLED: http`. Se verificó con `firewall-cmd --list-all` que el servicio ya estaba activo y se aseguró mediante `chmod 644` y `restorecon -Rv /var/www/html/` que los archivos HTML tuvieran permisos de lectura para `apache`.
