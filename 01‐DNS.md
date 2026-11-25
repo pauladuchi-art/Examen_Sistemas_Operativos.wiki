@@ -1,4 +1,3 @@
-```markdown
 # 01 - Servidor DNS (BIND / named)
 
 ## 01. Arquitectura y Requisitos
@@ -15,3 +14,40 @@
 ```bash
 sudo dnf install -y bind bind-utils
 sudo cp -p /etc/named.conf /root/backups_interciclo/named.conf.bak_$(date +%d%m%Y_%H%M%S)
+```
+
+> **[AQUÍ VA LA IMAGEN 6: Captura de `sudo dnf install -y bind bind-utils`]**
+> **[AQUÍ VA LA IMAGEN 7: Captura del listado de respaldos `named.conf.bak_...` en `/root/backups_interciclo/`]**
+
+### Definición de Zona y Registros DNS
+En `/etc/named.conf` se declaró la zona maestra `gualan-duchi.lab` y en `/var/named/gualan-duchi.lab.zone` se configuraron los registros **NS** y **A** apuntando a la IP del servidor:
+* `ns1.gualan-duchi.lab` -> Registro `A` (Servidor DNS)
+* `web.gualan-duchi.lab` -> Registro `A` (Servidor Web Apache)
+* `ssh.gualan-duchi.lab` -> Registro `A` (Acceso Remoto SSH)
+
+### Validación de Sintaxis y Arranque
+```bash
+named-checkconf
+named-checkzone gualan-duchi.lab /var/named/gualan-duchi.lab.zone
+chown root:named /var/named/gualan-duchi.lab.zone
+systemctl enable --now named
+```
+
+## 03. Aseguramiento Seguridad SELinux / Firewall
+* **Firewalld:**
+  ```bash
+  firewall-cmd --permanent --add-service=dns
+  firewall-cmd --reload
+  ```
+* **SELinux:** Se restauraron los contextos de seguridad de los archivos de zona (`restorecon -Rv /var/named/`) para garantizar la etiqueta `named_zone_t`.
+
+## 04. Pruebas de Aceptación y Troubleshooting
+* **Validación desde Cliente:** Se configuró la IP del servidor CentOS como DNS primario en el cliente Windows y se verificó la resolución directa mediante `nslookup`:
+  ```cmd
+  nslookup web.gualan-duchi.lab
+  nslookup ssh.gualan-duchi.lab
+  ```
+
+> **[AQUÍ VA LA IMAGEN 8 (OPCIONAL): Captura de la prueba `nslookup` desde Windows o CentOS]**
+
+* **Incidente Resuelto:** Al ejecutar inicialmente `dnf install -y bind bind-utils` como usuario estándar `sgualan`, el sistema bloqueó la operación por falta de privilegios. Se corrigió anteponiendo `sudo` al comando.
