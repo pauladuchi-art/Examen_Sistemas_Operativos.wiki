@@ -16,8 +16,9 @@ sudo dnf install -y bind bind-utils
 sudo cp -p /etc/named.conf /root/backups_interciclo/named.conf.bak_$(date +%d%m%Y_%H%M%S)
 ```
 
-> **[AQUÍ VA LA IMAGEN 6: Captura de `sudo dnf install -y bind bind-utils`]**
-> **[AQUÍ VA LA IMAGEN 7: Captura del listado de respaldos `named.conf.bak_...` en `/root/backups_interciclo/`]**
+<img width="975" height="348" alt="image" src="https://github.com/user-attachments/assets/01fc28ac-6ffa-413b-892f-55315ac86f2e" />
+
+<img width="975" height="240" alt="image" src="https://github.com/user-attachments/assets/1c9a95b1-ce10-43cc-8230-c30565e9ed92" />
 
 ### Definición de Zona y Registros DNS
 En `/etc/named.conf` se declaró la zona maestra `gualan-duchi.lab` y en `/var/named/gualan-duchi.lab.zone` se configuraron los registros **NS** y **A** apuntando a la IP del servidor:
