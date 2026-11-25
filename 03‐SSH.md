@@ -19,7 +19,8 @@ systemctl restart sshd
 systemctl status sshd --no-pager
 ```
 
-> **[AQUÍ VA LA IMAGEN 14: Captura de `systemctl status sshd` escuchando en el puerto 2222]**
+<img width="771" height="593" alt="image" src="https://github.com/user-attachments/assets/140b3704-c075-4b1c-91fc-7829f0849268" />
+
 
 ## 03. Aseguramiento Seguridad SELinux / Firewall
 * **SELinux (Gestión de Puerto Personalizado):**
@@ -39,7 +40,11 @@ systemctl status sshd --no-pager
 ssh -p 2222 alumno@ssh.gualan-duchi.lab
 ```
 
-> **[AQUÍ VA LA IMAGEN 15: Captura de la consola Windows conectándose por `ssh -p 2222` hacia `srv-gualan-duchi`]**
+<img width="880" height="356" alt="image" src="https://github.com/user-attachments/assets/ffda9dda-3d77-4610-a31e-77d97059c4dd" />
+
+<br><br>
+
+<img width="851" height="397" alt="image" src="https://github.com/user-attachments/assets/617241de-634b-4a07-930e-302a932164d9" />
 
 ### 2. Transferencia Bidireccional SCP (Subida y Descarga)
 ```cmd
@@ -51,8 +56,9 @@ scp -P 2222 alumno@ssh.gualan-duchi.lab:/home/alumno/descarga_servidor.txt .
 type descarga_servidor.txt
 ```
 
-> **[AQUÍ VA LA IMAGEN 16: Captura de la consola Windows ejecutando ambos comandos `scp -P 2222` al 100% y `type descarga_servidor.txt`]**
-> **[AQUÍ VA LA IMAGEN 17: Captura del servidor CentOS verificando con `ls -la /home/alumno/` y `cat` el archivo recibido]**
+<img width="851" height="397" alt="image" src="https://github.com/user-attachments/assets/b5e7a044-23e7-42d8-a633-acd589e64939" />
+
+<img width="771" height="593" alt="image" src="https://github.com/user-attachments/assets/cdf78c8d-0d9c-4e7e-823f-eb42cbade2a7" />
 
 * **Incidentes Resueltos:**
   1. **Diferencia de sintaxis entre SSH y SCP:** El parámetro de puerto en `scp` requiere `-P` en mayúscula (a diferencia de `-p` minúscula en `ssh`), además de asignar propiedad (`chown alumno:alumno`) a los archivos creados por `root` en `/home/alumno/` para permitir su descarga.
