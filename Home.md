@@ -1,19 +1,33 @@
-# Guía de Ejecución Práctica: Examen Interciclo de Sistemas Operativos (Ubuntu Server)
+# Infraestructura de Servicios de Red en Linux (DNS, HTTPD y SSH)
 
-Esta guía contiene el orden exacto de ejecución, todos los comandos para **Ubuntu Server (sin GUI - +2 puntos extra)**, verificaciones de éxito y soluciones inmediatas a fallos durante los 45 minutos de evaluación.
+**Asignatura:** Sistemas Operativos (S01) — Examen Práctico de Interciclo   
+**Integrantes:** 
+* Siorely Gualan 
+* Paula Duchi 
 
-## Índice de Páginas y Orden de Ejecución
-1. **[00 - Configuración Previa de la Máquina Virtual](00-Configuracion-Previa-VM)** *(Hacer ANTES de encender Ubuntu)*
-2. **[01 - Identificación del Servidor y Conectividad](01-Identificacion-y-Conectividad)** *(1.0 pt)*
-3. **[02 - Estructura de Archivos Linux](02-Estructura-de-Archivos)** *(1.0 pt)*
-4. **[03 - Servidor SSH en Puerto Personalizado](03-Servidor-SSH)** *(1.0 pt)*
-5. **[04 - Transferencia de Archivos por SCP](04-Transferencia-SCP)** *(1.0 pt)*
-6. **[05 - Servidor Web Apache2](05-Servidor-Apache)** *(2.0 pts)*
-7. **[06 - Servidor FTP (vsftpd) y FileZilla](06-Servidor-FTP)** *(2.0 pts)*
-8. **[07 - Guía de Errores y Soluciones Rápidas](07-Posibles-Errores-y-Soluciones)**
+**Entorno:** CentOS Stream 10 (`srv-gualan-duchi`)  
 
-## Recordatorios Críticos de la Rúbrica
-* **Respaldos obligatorios:** Hacer copia `.bak` antes de editar archivos en **SSH, Apache y FTP** y tomar captura del comando `ls -l` que demuestre que el respaldo existe.
-* **Identificación:** Cambiar el nombre del equipo (`hostname`) a `srv-apellido` y trabajar desde tu usuario personal[cite: 1].
-* **Apache:** NO borrar el contenido de `/var/www/html/index.html`; solo editarlo para agregar tu `nombre_apellido`[cite: 1].
-* **Informe final:** Guardar en PDF como `01SO01_EI_ApellidoNombre.pdf` en formato Springer (LaTeX para +1 punto extra) y poner título a TODAS las imágenes[cite: 1].
+---
+
+## Resumen de Cumplimiento e Infraestructura
+
+| Componente | Servicio / Herramienta | Parámetros Clave | Estado |
+| :--- | :--- | :--- | :---: |
+| **Entorno Base** | CentOS Stream 10 | Hostname: `srv-gualan-duchi` / Red: Modo Puente |  Verificado |
+| **Respaldos** | Directorio seguro en `root` | `/root/backups_interciclo/` (con marca de tiempo) |  Verificado |
+| **Servicio 01 (DNS)** | BIND (`named`) | Zona directa: `gualan-duchi.lab` / Puerto `53` |  Verificado |
+| **Servicio 02 (Web)** | Apache (`httpd`) | `http://web.gualan-duchi.lab` / Puerto `80` |  Verificado |
+| **Servicio 03 (SSH/SCP)** | OpenSSH (`sshd`) | Puerto personalizado `2222` / Transferencia SCP |  Verificado |
+
+---
+
+## Navegación de la Documentación
+* **00-Entorno-Base:** Configuración de hostname, red, salida a Internet y política de respaldos.
+* **01-DNS:** Despliegue de zona directa propia (`gualan-duchi.lab`) y resolución de nombres.
+* **02-HTTPD:** Servidor web Apache con interfaz personalizada de integrantes y acceso por dominio.
+* **03-SSH:** Aseguramiento en puerto `2222`, conexión remota y transferencia bidireccional SCP por dominio.
+
+---
+
+## Video Demostrativo
+* **Enlace al video (Público / No listado):** `[PEGAR AQUÍ EL ENLACE DE YOUTUBE O DRIVE]`
