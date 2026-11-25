@@ -1,9 +1,9 @@
 # 00 - Entorno Base, Conectividad y Gestión de Respaldos
 
 ## 01. Arquitectura y Requisitos
-* **Sistema Operativo:** CentOS Stream 10 (Kernel 6.12) sobre VirtualBox.
+* **Sistema Operativo:** CentOS Stream 10 en VirtualBox.
 * **Hostname:** `srv-gualan-duchi`
-* **Configuración de Red:** Adaptador en Modo Puente (*Bridge*) en interfaz `enp0s3` (segmento LAN local).
+* **Configuración de Red:** Adaptador en Modo Puente (*Bridge*).
 * **Directorio de Respaldos:** `/root/backups_interciclo/`
 
 ## 02. Despliegue y Configuración
