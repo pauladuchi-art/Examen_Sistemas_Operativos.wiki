@@ -49,6 +49,4 @@ systemctl enable --now named
   nslookup ssh.gualan-duchi.lab
   ```
 
-> **[AQUÍ VA LA IMAGEN 8 (OPCIONAL): Captura de la prueba `nslookup` desde Windows o CentOS]**
-
 * **Incidente Resuelto:** Al ejecutar inicialmente `dnf install -y bind bind-utils` como usuario estándar `sgualan`, el sistema bloqueó la operación por falta de privilegios. Se corrigió anteponiendo `sudo` al comando.
